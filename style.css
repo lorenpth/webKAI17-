@@ -1,0 +1,478 @@
+/* =========================================
+   VARIABEL WARNA & TEMA
+   ========================================= */
+:root {
+    /* Backgrounds */
+    --bg-dark: #1A0B26;        /* Hitam/Ungu sangat gelap untuk body */
+    --bg-panel: #2B1143;       /* Ungu gelap untuk header & modal */
+    --bg-card: #381858;        /* Ungu terang untuk form & card */
+    --bg-input: #230E36;       /* Ungu pekat untuk field input */
+
+    /* Accents */
+    --accent-orange: #FF9F1C;  /* Aksen Oranye */
+    --accent-neon: #00E5FF;    /* Aksen Biru Neon */
+    
+    /* Text */
+    --text-main: #FFFFFF;      /* Teks Utama Putih */
+    --text-muted: #B098C9;     /* Teks Sekunder Keunguan */
+
+    /* Styling */
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 8px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   GLOBAL STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--bg-panel);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-orange);
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent-neon);
+}
+
+/* =========================================
+   HERO & FORM PENCARIAN
+   ========================================= */
+.hero {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.form-cari {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    box-shadow: var(--shadow);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    flex: 1;
+    min-width: 150px;
+}
+
+.form-group label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+select, input {
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+select:focus, input:focus {
+    border-color: var(--accent-neon);
+}
+
+/* Tombol Tukar Kota */
+.btn-swap {
+    background: var(--bg-input);
+    border: 1px solid var(--accent-orange);
+    color: var(--accent-orange);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    margin-bottom: 2px;
+}
+
+.btn-swap:hover {
+    background: var(--accent-orange);
+    color: #000;
+    box-shadow: 0 0 10px var(--accent-orange);
+}
+
+/* Tombol Cari */
+.btn-cari {
+    background-color: var(--accent-neon);
+    color: #000;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 14px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn-cari:hover {
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   HASIL PENCARIAN (Antisipasi output JS)
+   ========================================= */
+.hasil {
+    padding: 40px 5%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hasil h2 {
+    margin-bottom: 25px;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--bg-card);
+    padding-bottom: 10px;
+}
+
+/* Style untuk list kereta yang di-generate dari JS */
+.kereta-card {
+    background: var(--bg-panel);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-left: 4px solid var(--accent-orange);
+}
+
+.btn-pilih {
+    background: var(--accent-orange);
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =========================================
+   MODAL PEMESANAN & TIKET
+   ========================================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-isi {
+    background-color: var(--bg-panel);
+    padding: 35px;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.tutup-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.tutup-modal:hover {
+    color: var(--accent-orange);
+}
+
+.modal-isi h2 {
+    margin-bottom: 20px;
+    color: var(--accent-neon);
+    text-align: center;
+}
+
+/* Form Pesan dalam Modal */
+.form-pesan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.form-pesan label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.form-pesan input {
+    width: 100%;
+    padding: 12px;
+}
+
+.total-bayar {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--accent-orange);
+    text-align: right;
+    margin: 15px 0;
+}
+
+.btn-pesan {
+    background-color: var(--accent-neon);
+    color: #000;
+    font-weight: bold;
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.btn-pesan:hover {
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+/* Struk Tiket */
+.tiket-box {
+    border: 2px dashed var(--text-muted);
+    background-color: var(--bg-card);
+    text-align: center;
+}
+
+.btn-cetak {
+    background-color: var(--accent-orange);
+    color: #000;
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.btn-tutup {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left: 10px;
+}
+
+/* =========================================
+   RESPONSIVE (Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+    .form-cari {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-swap {
+        align-self: center;
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
+
+    .btn-swap:hover {
+        transform: rotate(90deg) scale(1.1);
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    nav a {
+        margin: 0 10px;
+    }
+    /* Aturan khusus saat tombol cetak ditekan */
+@media print {
+    /* 1. Sembunyikan semua yang ada di layar */
+    body * {
+        visibility: hidden;
+    }
+    
+    /* 2. Hanya tampilkan area tiket */
+    #areaTiket, #areaTiket * {
+        visibility: visible;
+    }
+    
+    /* 3. Atur posisi tiket di kertas paling atas */
+    #areaTiket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        background-color: white !important;
+        color: black !important;
+    }
+
+    /* 4. Sembunyikan tombol cetak di dalam PDF-nya */
+    .no-print {
+        display: none !important;
+    }
+}
+@media print {
+    /* 1. Sembunyikan semua elemen kecuali area tiket */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    /* 2. Tampilkan dan desain ulang Area Tiket */
+    #areaTiket, #areaTiket * {
+        visibility: visible;
+    }
+
+    #areaTiket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 600px; /* Ukuran pas untuk kertas */
+        margin: 0 auto;
+        padding: 30px;
+        border: 2px solid #333 !important;
+        border-radius: 0; /* Tiket fisik biasanya kaku */
+        background-color: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+
+    /* 3. Dekorasi Elemen di Dalam Tiket */
+    #areaTiket h2 {
+        color: #000 !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .info-tiket {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        text-align: left !important;
+    }
+
+    .info-item {
+        margin-bottom: 10px;
+    }
+
+    .label {
+        font-size: 10pt;
+        color: #666 !important;
+        display: block;
+    }
+
+    .value {
+        font-size: 12pt;
+        font-weight: bold;
+        color: #000 !important;
+    }
+
+    /* 4. Tambahkan Efek Border Putus-putus (Gaya Guntingan) */
+    .tiket-footer {
+        margin-top: 30px;
+        padding-top: 15px;
+        border-top: 2px dashed #ccc !important;
+        text-align: center;
+    }
+
+    .total-bayar {
+        font-size: 18pt !important;
+        color: black !important;
+        font-weight: 800;
+    }
+
+    /* Sembunyikan tombol-tombol saat diprint */
+    .btn-cetak, .btn-tutup, .tutup-modal {
+        display: none !important;
+    }
+}
+}

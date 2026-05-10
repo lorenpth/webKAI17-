@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KAI Tiket — Pesan Tiket Kereta</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🚂 TicKer KA17</div>
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#riwayatSection">Riwayat</a>
+      <a href="#">Bantuan</a>
+    </nav>
+  </header>
+
+  <!-- FORM PENCARIAN -->
+  <section class="hero">
+    <h1>Pemesanan tiket KA17</h1>
+    <p>Journey Through The Heart Of Indonesia</p>
+
+    <div class="form-cari">
+      <div class="form-group">
+        <label>Dari</label>
+        <select id="dari">
+          <option value="">-- Pilih Kota --</option>
+          <option value="Jakarta">Jakarta</option>
+          <option value="Bandung">Bandung</option>
+          <option value="Surabaya">Surabaya</option>
+          <option value="Yogyakarta">Yogyakarta</option>
+          <option value="Cirebon">Cirebon</option>
+          <option value="Malang">Malang</option>
+          <option value="Semarang">Semarang</option>
+        </select>
+      </div>
+
+      <button class="btn-swap" onclick="swapKota()">⇄</button>
+
+      <div class="form-group">
+        <label>Tujuan</label>
+        <select id="tujuan">
+          <option value="">-- Pilih Kota --</option>
+          <option value="Surabaya">Surabaya</option>
+          <option value="Malang">Malang</option>
+          <option value="Solo">Solo</option>
+          <option value="Yogyakarta">Yogyakarta</option>
+          <option value="Jakarta">Jakarta</option>
+          <option value="Semarang">Semarang</option>
+          <option value="Banyuwangi">Banyuwangi</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tanggal Berangkat</label>
+        <input type="date" id="tanggal" />
+      </div>
+
+      <div class="form-group">
+        <label>Penumpang</label>
+        <input type="number" id="penumpang" value="1" min="1" max="10" />
+      </div>
+
+      <button class="btn-cari" onclick="cariKereta()">🔍 Cari Kereta</button>
+    </div>
+  </section>
+
+  <!-- HASIL PENCARIAN -->
+  <section class="hasil" id="hasilSection" style="display:none;">
+    <h2>Hasil Pencarian</h2>
+    <div id="listKereta"></div>
+  </section>
+
+  <!-- RIWAYAT PEMESANAN -->
+  <section class="riwayat-container" id="riwayatSection" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); color: black;">
+      <h2>🔎 Cek Riwayat Pemesanan</h2>
+      <p>Masukkan email yang digunakan saat memesan untuk melihat daftar tiket Anda.</p>
+      <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <input type="email" id="emailCek" placeholder="email@contoh.com" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+        <button onclick="lihatRiwayat()" style="background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Cek Riwayat</button>
+      </div>
+      <div id="hasilRiwayat" style="margin-top: 20px;"></div>
+    </div>
+  </section>
+
+  <!-- MODAL PEMESANAN -->
+  <div id="modalPesan" class="modal" style="display:none;">
+    <div class="modal-isi">
+      <button class="tutup-modal" onclick="tutupModal()">✕</button>
+      <h2>Form Pemesanan</h2>
+      <div id="infoKeretaTerpilih"></div>
+
+      <div class="form-pesan">
+        <label>Nama Lengkap</label>
+        <input type="text" id="namaLengkap" placeholder="Masukkan nama sesuai KTP" />
+
+        <label>NIK / No. Identitas</label>
+        <input type="text" id="nikPenumpang" placeholder="16 digit NIK" maxlength="16" />
+
+        <label>Email</label>
+        <input type="email" id="emailPenumpang" placeholder="email@contoh.com" />
+
+        <label>No. Telepon</label>
+        <input type="tel" id="teleponPenumpang" placeholder="08xxxxxxxxxx" />
+
+        <div class="total-bayar" id="totalBayar"></div>
+
+        <button class="btn-pesan" onclick="konfirmasiPesan()">✅ Pesan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRUK TIKET -->
+  <div id="modalTiket" class="modal" style="display:none;">
+  <div class="modal-isi tiket-box" id="areaTiket"> <!-- ID ini wajib ada -->
+    <h2>🎫 Tiket Berhasil Dipesan!</h2>
+    <div id="isiTiket"></div> <!-- Tempat data pesanan muncul -->
+    
+    <div class="no-print" style="margin-top: 20px;">
+      <!-- Pastikan fungsi cetakTiket() dipanggil di sini -->
+      <button class="btn-cetak" onclick="cetakTiket()">🖨️ Simpan ke PDF</button>
+      <button class="btn-tutup" onclick="location.reload()">Selesai</button>
+    </div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
